@@ -391,6 +391,7 @@ Nova Video Player supports various keyboard shortcuts for different input device
 **Volume Controls:**
 
 - **Volume Up/U, Volume Down/D**: Adjust volume
+- **M**: Mute
 - **\* (Star)**: Increase volume
 - **/ (Slash)**: Decrease volume
 
@@ -402,7 +403,9 @@ Nova Video Player supports various keyboard shortcuts for different input device
 - **O**: Toggle overlays
 - **A/#**: Switch audio track
 - **S/J**: Switch subtitle track
+- **V**: Hide/show subtitles
 - **Z/X**: Adjust subtitle delay
+- **−/+**: Adjust audio delay (100 ms)
 
 **Navigation:**
 
@@ -411,8 +414,9 @@ Nova Video Player supports various keyboard shortcuts for different input device
 
 **Playback Speed** (requires speed setting enabled):
 
-- **Channel Up/H**: Increase speed (+0.05×)
-- **Channel Down/G**: Decrease speed (-0.05×)
+- **Channel Up/H/]**: Increase speed (+0.05×)
+- **Channel Down/G/[**: Decrease speed (-0.05×)
+- **Backspace**: Reset speed to 1.0×
 
 For the complete list of shortcuts including TV remote controls, see the [keyboard shortcuts wiki](https://github.com/nova-video-player/aos-AVP/wiki/Keyboard-shortcuts).
 
