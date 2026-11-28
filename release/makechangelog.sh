@@ -141,14 +141,36 @@ while read -r name new_rev; do
 
     echo "  Fetching commits for $name ..."
 
-    commits=$(gh api "repos/nova-video-player/$name/compare/${old_rev}...${new_rev}" \
-        --jq '.commits[] | "- " + (.commit.message | split("\n")[0])' 2>/dev/null || true)
+    commits_json=$(gh api "repos/nova-video-player/$name/compare/${old_rev}...${new_rev}" \
+        2>/dev/null || true)
 
-    if [ -n "$commits" ]; then
-        echo "=== $name ===" >> "$COMMITS_FILE"
-        echo "$commits" >> "$COMMITS_FILE"
-        echo "" >> "$COMMITS_FILE"
+    if [ -z "$commits_json" ]; then
+        continue
     fi
+
+    echo "=== $name ===" >> "$COMMITS_FILE"
+
+    while IFS=$'\t' read -r sha subject issues; do
+        [ -z "$sha" ] && continue
+
+        case "$subject" in
+            "Merge pull request "*|"Merge branch "*|"Merge remote-tracking branch "*) continue ;;
+        esac
+
+        pr_author=$(gh api "repos/nova-video-player/$name/commits/$sha/pulls" \
+            --jq '.[0].user.login // empty' 2>/dev/null || true)
+
+        printf -- "- %s" "$subject" >> "$COMMITS_FILE"
+        if [ -n "$pr_author" ]; then
+            printf " [pr-author: %s]" "$pr_author" >> "$COMMITS_FILE"
+        fi
+        if [ -n "$issues" ]; then
+            printf " [issues: %s]" "$issues" >> "$COMMITS_FILE"
+        fi
+        printf "\n" >> "$COMMITS_FILE"
+    done < <(printf '%s' "$commits_json" | jq -r '.commits[] | [.sha, (.commit.message | split("\n")[0]), (.commit.message | [scan("github\\.com/[^/[:space:]]+/[^/[:space:]]+/issues/([0-9]+)")] | flatten | unique | map("#" + .) | join(", "))] | @tsv')
+
+    echo "" >> "$COMMITS_FILE"
 done < "$WORK/projects-new.txt"
 
 echo ""
@@ -169,6 +191,10 @@ You are writing a changelog entry for Nova Video Player release $NEW_TAG (compar
 
 Below are all the git commit first-lines from every repository that changed between these two releases.
 
+Some lines end with metadata in square brackets:
+- [pr-author: LOGIN] means the change was merged through a pull request authored by LOGIN.
+- [issues: #N, #M] means the commit message referenced those GitHub issues (e.g., "See https://github.com/.../issues/N").
+
 Produce a succinct, user-facing changelog as a bullet-point list (one dash per line).
 Group related changes together.
 Focus on what matters to users: bug fixes, new features, improvements.
@@ -176,6 +202,11 @@ Use imperative/present tense verbs (e.g., "Fix", "Improve", "Add") instead of pa
 Skip internal/build/chore commits (crowdin sync, version bumps, changelog updates, doc updates) unless they have user-visible impact.
 Keep each bullet to one concise line.
 Do not include commit hashes or repo names.
+Keep every user-visible change that came from a pull request; do not drop it because it was merged.
+When a bullet covers commits carrying [pr-author: LOGIN], append " (thanks @LOGIN)" at the end, crediting each distinct author whose change is represented.
+When a bullet covers commits carrying [issues: ...], append " (#N, #M)" at the end, listing all distinct referenced issues.
+When both apply, append the thanks first and the issues after it, e.g., "- Fix the bug (thanks @alice) (#123, #456)".
+Only add authors and issues that appear in the metadata of the commits represented by the bullet; never invent them.
 Output ONLY the bullet list, nothing else.
 
 Commit messages:
