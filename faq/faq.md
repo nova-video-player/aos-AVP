@@ -209,9 +209,12 @@ While playing a video, you can cycle through aspect ratio modes via the video pl
 * **Full Screen**: Scales the video to fill the display while minimizing cropping;
 * **Stretch**: Stretches the video to match display bounds;
 * **Force 4:3 / 16:9 / 1.85:1 / 2.39:1**: Forces specific aspect ratios;
-* **Auto**: Automatically detects and trims black borders when applicable.
+* **Optimized**: Half-crops videos much wider than the screen (only offered then).
 
-Note that Nova prioritizes container-level sample aspect ratio metadata (such as Matroska DisplayWidth/DisplayHeight) over stream codec headers to properly render anamorphic videos. Be aware that video files encoded with hardcoded black bars directly inside the video stream can interfere with automatic aspect ratio scaling and display bounds; in such cases, selecting **Auto** or a specific forced aspect ratio mode helps crop or scale the active picture correctly.
+Note that Nova prioritizes container-level sample aspect ratio metadata (such as Matroska DisplayWidth/DisplayHeight) over stream codec headers to properly render anamorphic videos.
+
+**Zoom (black bars baked into the video):**
+A proportional zoom (50–200%, 1% steps) applies on top of the selected mode: pinch on phones/tablets, long press on the format button or **Format → Zoom** on TV, or the keys below. Examples for a 2.39 film inside a 16:9 frame: **Original + 134%** fills the screen by cropping the sides; **Force 4:3 + 134%** fills it by stretching vertically. The format icon shows a magnifier while zoomed, the first press on it resets the zoom, and any format change resets it too. The zoom is remembered per video, on this device only.
 
 **Projector Mode:**
 Enabled via Nova Settings ("Enable projector mode"). This mode aligns widescreen videos to the top of the screen (concentrating black bars at the bottom) rather than centering them vertically. This is particularly useful for projector setups to align the image frame with screen borders.
@@ -364,6 +367,7 @@ Nova Video Player supports multiple touch gestures and zones for different contr
 - **Double Tap Top 75% Right**: Fast forward 10 seconds
 - **Double Tap Bottom 25% Left**: Decrease audio playback speed (-0.05×)
 - **Double Tap Bottom 25% Right**: Increase audio playback speed (+0.05×)
+- **Pinch**: Zoom the picture (snaps to 100%)
 - **Scroll Left Side**: Adjust volume
 - **Scroll Right Side**: Adjust screen brightness
 
@@ -392,7 +396,9 @@ Nova Video Player supports various keyboard shortcuts for different input device
 
 **Video/Audio/Subtitle Controls:**
 
-- **F**: Switch video format
+- **F**: Switch video format (resets the zoom first if zoomed; long press: zoom dialog)
+- **W/E**, **Alt+−/Alt++**: Zoom out/in by 1%
+- **Alt+Backspace**: Reset zoom
 - **O**: Toggle overlays
 - **A/#**: Switch audio track
 - **S/J**: Switch subtitle track
