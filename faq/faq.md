@@ -303,7 +303,7 @@ Nova Video Player supports multiple touch gestures and zones for different contr
             <tr style="height: 75%; border-bottom: 2px solid #ff6b6b;">
               <td style="border: 1px solid #666; text-align: center; background: #e8f4fd; vertical-align: middle;">
                 <strong>LEFT TOP</strong><br>
-                <small>🔊 SCROLL: Volume</small><br><br>
+                <small>☀️ SCROLL: Brightness</small><br><br>
                 <strong>⏪ DOUBLE TAP:</strong><br>
                 <strong>Rewind 10s</strong>
               </td>
@@ -332,7 +332,7 @@ Nova Video Player supports multiple touch gestures and zones for different contr
             <tr style="height: 75%; border-bottom: 2px solid #ff6b6b;">
               <td style="border: 1px solid #666; text-align: center; background: #e8f4fd; vertical-align: middle;">
                 <strong>RIGHT TOP</strong><br>
-                <small>☀️ SCROLL: Brightness</small><br><br>
+                <small>🔊 SCROLL: Volume</small><br><br>
                 <strong>⏩ DOUBLE TAP:</strong><br>
                 <strong>Forward 10s</strong>
               </td>
@@ -368,8 +368,8 @@ Nova Video Player supports multiple touch gestures and zones for different contr
 - **Double Tap Bottom 25% Left**: Decrease audio playback speed (-0.05×)
 - **Double Tap Bottom 25% Right**: Increase audio playback speed (+0.05×)
 - **Pinch**: Zoom the picture (snaps to 100%)
-- **Scroll Left Side**: Adjust volume
-- **Scroll Right Side**: Adjust screen brightness
+- **Scroll Left Side**: Adjust screen brightness
+- **Scroll Right Side**: Adjust volume
 
 **Notes:**
 
