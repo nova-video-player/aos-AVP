@@ -266,7 +266,7 @@ While playing a video, you can cycle through aspect ratio modes via the video pl
 <p>Note that Nova prioritizes container-level sample aspect ratio metadata (such as Matroska DisplayWidth/DisplayHeight) over stream codec headers to properly render anamorphic videos.</p>
 
 <p><strong>Zoom (black bars baked into the video):</strong>
-A proportional zoom (50–200%, 1% steps) applies on top of the selected mode: pinch on phones/tablets, long press on the format button or <strong>Format → Zoom</strong> on TV, or the keys below. Examples for a 2.39 film inside a 16:9 frame: <strong>Original + 134%</strong> fills the screen by cropping the sides; <strong>Force 4:3 + 134%</strong> fills it by stretching vertically. The format icon shows a magnifier while zoomed, the first press on it resets the zoom, and any format change resets it too. The zoom is remembered per video, on this device only.</p>
+A proportional zoom (50–200%, 1% steps) applies on top of the selected mode: pinch on phones/tablets, long press on the format button or <strong>Format → Zoom</strong> on TV, or the keys below. Examples for a 2.39 film inside a 16:9 frame: <strong>Original + 134%</strong> fills the screen by cropping the sides; <strong>Force 4:3 + 134%</strong> fills it by stretching vertically. The format icon shows a magnifier while zoomed, the first press on it resets the zoom, and any format change resets it too. The same dialog has <strong>Width</strong> and <strong>Height</strong> stretches (50–200%), applied after the zoom: they change the picture shape on purpose, e.g. <strong>Original + Height 134%</strong> removes the bars of a 2.39 film baked into a 16:9 frame without cropping its sides, at the cost of a taller picture. Pinching only changes the zoom. Zoom and stretch are remembered per video, on this device only. In the dialog, the D-pad or arrow keys move between rows and change the focused value by 1%; −/+ also step it and Backspace resets it.</p>
 
 <p><strong>Projector Mode:</strong>
 Enabled via Nova Settings ("Enable projector mode"). This mode aligns widescreen videos to the top of the screen (concentrating black bars at the bottom) rather than centering them vertically. This is particularly useful for projector setups to align the image frame with screen borders.</p>
@@ -459,7 +459,7 @@ This option removes the adaptive normalization of the sound that seems to be And
 <ul>
 <li><strong>F</strong>: Switch video format (resets the zoom first if zoomed; long press: zoom dialog)</li>
 <li><strong>W/E</strong>, <strong>Alt+−/Alt++</strong>: Zoom out/in by 1%</li>
-<li><strong>Alt+Backspace</strong>: Reset zoom</li>
+<li><strong>Alt+Backspace</strong>: Reset zoom and stretch</li>
 <li><strong>O</strong>: Toggle overlays</li>
 <li><strong>A/#</strong>: Switch audio track</li>
 <li><strong>S/J</strong>: Switch subtitle track</li>

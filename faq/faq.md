@@ -214,7 +214,7 @@ While playing a video, you can cycle through aspect ratio modes via the video pl
 Note that Nova prioritizes container-level sample aspect ratio metadata (such as Matroska DisplayWidth/DisplayHeight) over stream codec headers to properly render anamorphic videos.
 
 **Zoom (black bars baked into the video):**
-A proportional zoom (50–200%, 1% steps) applies on top of the selected mode: pinch on phones/tablets, long press on the format button or **Format → Zoom** on TV, or the keys below. Examples for a 2.39 film inside a 16:9 frame: **Original + 134%** fills the screen by cropping the sides; **Force 4:3 + 134%** fills it by stretching vertically. The format icon shows a magnifier while zoomed, the first press on it resets the zoom, and any format change resets it too. The zoom is remembered per video, on this device only.
+A proportional zoom (50–200%, 1% steps) applies on top of the selected mode: pinch on phones/tablets, long press on the format button or **Format → Zoom** on TV, or the keys below. Examples for a 2.39 film inside a 16:9 frame: **Original + 134%** fills the screen by cropping the sides; **Force 4:3 + 134%** fills it by stretching vertically. The format icon shows a magnifier while zoomed, the first press on it resets the zoom, and any format change resets it too. The same dialog has **Width** and **Height** stretches (50–200%), applied after the zoom: they change the picture shape on purpose, e.g. **Original + Height 134%** removes the bars of a 2.39 film baked into a 16:9 frame without cropping its sides, at the cost of a taller picture. Pinching only changes the zoom. Zoom and stretch are remembered per video, on this device only. In the dialog, the D-pad or arrow keys move between rows and change the focused value by 1%; −/+ also step it and Backspace resets it.
 
 **Projector Mode:**
 Enabled via Nova Settings ("Enable projector mode"). This mode aligns widescreen videos to the top of the screen (concentrating black bars at the bottom) rather than centering them vertically. This is particularly useful for projector setups to align the image frame with screen borders.
@@ -399,7 +399,7 @@ Nova Video Player supports various keyboard shortcuts for different input device
 
 - **F**: Switch video format (resets the zoom first if zoomed; long press: zoom dialog)
 - **W/E**, **Alt+−/Alt++**: Zoom out/in by 1%
-- **Alt+Backspace**: Reset zoom
+- **Alt+Backspace**: Reset zoom and stretch
 - **O**: Toggle overlays
 - **A/#**: Switch audio track
 - **S/J**: Switch subtitle track
