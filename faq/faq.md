@@ -397,7 +397,7 @@ Nova Video Player supports various keyboard shortcuts for different input device
 
 **Video/Audio/Subtitle Controls:**
 
-- **F**: Switch video format (resets the zoom first if zoomed; long press: zoom dialog)
+- **F / green / gamepad X**: Switch video format (resets the zoom and stretch first if adjusted; long press: zoom dialog)
 - **W/E**, **Alt+−/Alt++**: Zoom out/in by 1%
 - **Alt+Backspace**: Reset zoom and stretch
 - **O**: Toggle overlays
