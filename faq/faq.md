@@ -206,9 +206,9 @@ Nova Video Player provides options to adapt video playback to your display or pr
 **Aspect Ratio Modes:**
 While playing a video, you can cycle through aspect ratio modes via the video player menu or by pressing the **`F`** key shortcut. Supported modes include:
 * **Original**: Preserves the original video aspect ratio;
-* **Full Screen**: Scales the video to fill the display while minimizing cropping;
-* **Stretch**: Stretches the video to match display bounds;
-* **Force 4:3 / 16:9 / 1.85:1 / 2.39:1**: Forces specific aspect ratios;
+* **Fullscreen**: Fills the display keeping the aspect ratio, cropping the sides or the top and bottom;
+* **Stretched**: Stretches the video to the display size, distorting it;
+* **4:3 / 16:9 / 1.85:1 / 2.39:1**: Displays the video as if it had this aspect ratio, to correct videos with wrong aspect metadata (it distorts correctly flagged videos);
 * **Optimized**: Half-crops videos much wider than the screen (only offered then).
 
 Note that Nova prioritizes container-level sample aspect ratio metadata (such as Matroska DisplayWidth/DisplayHeight) over stream codec headers to properly render anamorphic videos.
