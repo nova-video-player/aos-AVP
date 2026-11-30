@@ -49,4 +49,15 @@ then
   ls $bdir
   echo uploading
   ./push.py "v${version}" "v${version} release" $bdir
+
+  # Generate a changelog comparing this release to the previous one and use it
+  # as the release message. Requires gh and claude (see makechangelog.sh).
+  rm -f release.txt
+  if ./makechangelog.sh "v${version}" && [ -s release.txt ]; then
+    echo "Updating release v${version} with generated changelog..."
+    gh release edit "v${version}" -R nova-video-player/aos-AVP --notes-file release.txt \
+      || echo "Warning: failed to update release with generated changelog"
+  else
+    echo "Warning: could not generate changelog; keeping default release notes"
+  fi
 fi
