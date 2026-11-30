@@ -367,7 +367,7 @@ Nova Video Player supports multiple touch gestures and zones for different contr
 - **Double Tap Top 75% Right**: Fast forward 10 seconds
 - **Double Tap Bottom 25% Left**: Decrease audio playback speed (-0.05×)
 - **Double Tap Bottom 25% Right**: Increase audio playback speed (+0.05×)
-- **Pinch**: Zoom the picture (snaps to 100%)
+- **Pinch**: Zoom the picture by 1% (a short vibration at 100%)
 - **Scroll Left Side**: Adjust screen brightness
 - **Scroll Right Side**: Adjust volume
 
