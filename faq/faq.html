@@ -1,19 +1,19 @@
 <h2>What is Nova Video Player?</h2>
 
-<p>NOVA is an opeN sOurce Video plAyer designed for Android devices (tablets, phones and TVs). <br />
-This application is based on a fork of Archos Video Player open-source release, intended to support new features with an enhanced stability.</p>
+<p>NOVA is an ope<b>N</b> s<b>O</b>urce <b>V</b>ideo pl<b>A</b>yer designed for Android devices (tablets, phones and TVs). <br />
+This application is based on a fork of Archos Video Player open-source release, intended to support new features with enhanced stability.</p>
 
 <p>NOVA is published on <a href="https://play.google.com/store/apps/details?id=org.courville.nova">GooglePlay</a> or on <a href="https://www.amazon.fr/dp/B07P1Q1DG9">Amazon Appstore</a> or on <a href="https://f-droid.org/en/packages/org.courville.nova/">F-Droid</a> or on <a href="https://apt.izzysoft.de/fdroid/index/apk/org.courville.nova">IzzyOnDroid</a> or directly on <a href="https://github.com/nova-video-player/aos-AVP/releases">github</a>. 
 Latest changes are tracked <a href="https://github.com/nova-video-player/aos-AVP/blob/nova/CHANGELOG.md">here</a>.</p>
 
-<p>Please note that NOVA is free and consists in a small community effort done on personal time.</p>
+<p>Please note that NOVA is free and consists of a small community effort done completely on personal time.</p>
 
 <h2>I have just downloaded Nova Video Player and it shows no video.</h2>
 
-<p>On a fresh start, the discovery process for videos stored on local storage can take some time. <br />
-Nova Video Player is just a video player and does not point to any streaming service. If you do not have already video content on your device no videos will be displayed.</p>
+<p>On a fresh start, the discovery process for videos stored on local storage can take some time. A spinning circle on the top right shows the current in progress status, read more below about what the status denotes<br />
+Nova Video Player is just a video player and does not point to any streaming service. You will need to 'link' your device(s) to Nova in order for it to read video details and play them. If you do not already have video content on your device(s) no videos will be displayed.</p>
 
-<p>Network shares can also be added as video sources.</p>
+<p>Network shares (NAS / DLNA, see below for more details) can also be added as video sources.</p>
 
 <h2>What are the differences between the audio passthrough modes?</h2>
 
@@ -21,7 +21,7 @@ Nova Video Player is just a video player and does not point to any streaming ser
 On Nova Video Player, three audio passthrough modes are supported (disabled by default in <strong>Settings → Audio</strong>):  </p>
 
 <ul>
-<li><strong>Nova encapsulation</strong> (experimental): spdif/IEC61937 encapsulation is done by Nova opening directly an IEC61937 audio track;</li>
+<li><strong>Nova encapsulation</strong> (experimental): SPDIF/IEC61937 encapsulation is done by Nova by opening directly an IEC61937 audio track;</li>
 <li><strong>System encapsulation</strong>: Android performs the encapsulation;</li>
 <li><strong>Universal (AC3 recode)</strong>: targets TV setups linked to an AV receiver through ARC that cannot sustain multi-channel PCM payload (i.e. ARC non eARC), recoding the original sound track to AC3 5.1 and dynamically selecting Nova encapsulation (Mode 1) or System encapsulation (Mode 2) depending on route IEC capability.</li>
 </ul>
@@ -88,7 +88,7 @@ On Nova Video Player, three audio passthrough modes are supported (disabled by d
 <li>path: url path for the server starting with a slash (e.g. <code>/dav</code>).</li>
 </ul>
 
-<h2>How multimedia information is retrieved?</h2>
+<h2>How is multimedia information retrieved?</h2>
 
 <p>Nova relies on <a href="https://www.themoviedb.org/">The Movie Database TMDB</a> external services to retrieve multimedia information (descriptions and posters/backdrops) based on your video collection both for movies and TV shows.</p>
 
@@ -128,12 +128,12 @@ Nova supports up to 128 subtitle tracks and 32 audio tracks per video file.</p>
 
 <p>Please check if you have enabled private mode which prevents resume points to be recorded.</p>
 
-<h2>Is this possible to synchronize video resume points between devices?</h2>
+<h2>Is it possible to synchronize video resume points between devices?</h2>
 
 <p>On network shares with writeable access, after playing a video e.g. <code>video.mkv</code>, nova saves a <code>.video.mkv.archos.resume.xml</code> file containing the resume point.
 This file is recognized between devices accessing the same network share.</p>
 
-<p>Another method is to use <a href="https://trakt.tv/">Trakt</a> live scrobling feature. Do register to trakt via your PC using email address and then sign in in nova settings. 
+<p>Another method is to use <a href="https://trakt.tv/">Trakt</a> live scrobling feature. Do register to trakt via your PC using email address and then use the credentials to sign in, in nova settings. 
 Note that only the last 100 played entries are synced from trakt to reduce network overhead.</p>
 
 <h2>Trakt complains about no Internet connection.</h2>
@@ -159,11 +159,11 @@ stats.g.doubleclick.net
 <p>Nova is able to play video files sequentially by choosing a play mode. This option is selectable when playing the video in one of the accessible menus. The various available play modes are:</p>
 
 <ul>
-<li>Single (default one): play a single video and then stop;</li>
+<li>Single (default): play a single video and then stop;</li>
 <li>Folder: play all the files sequentially in the folder of the file that initiated the playback and stop after the last one has been played;</li>
 <li>Repeat single: repeat in loop the video played;</li>
 <li>Repeat folder: play all the files sequentially in the folder of the file that initiated the playback, and repeat this process in loop;</li>
-<li>Binge watching: play TV show episodes sequentially even if they are not located in the same folder and stop at the last one of the last season available.</li>
+<li>Binge watching: play TV show episodes sequentially even if they are not located in the same folder and stop at the last one of the last season available. This relies on the scrapped media data that Nova has stored and shows on your screen - if all the relevant videos are not scrapped properly then it might not play the videos in the order you expect / skip some videos </li>
 </ul>
 
 <h2>How does automatic intro/outro skipping work?</h2>
