@@ -18,11 +18,11 @@ Network shares can also be added as video sources.
 ## What are the differences between the audio passthrough modes?
 
 Audio passthrough transmits compressed multi-channel audio directly over HDMI or S/PDIF to your AV receiver or soundbar for decoding. It is a feature targeted for Android TV or TV boxes connected to an external audio system.  
-On Nova Video Player, three audio passthrough modes are supported (disabled by default in **Settings → Audio**):  
+In Nova, open **Preferences → Audio → Audio passthrough**. The default is **Disabled (recommended)**. Three passthrough modes are available:
 
 * **Nova encapsulation** (experimental): spdif/IEC61937 encapsulation is done by Nova opening directly an IEC61937 audio track;
 * **System encapsulation**: Android performs the encapsulation;
-* **Universal (AC3 recode)**: targets TV setups linked to an AV receiver through ARC that cannot sustain multi-channel PCM payload (i.e. ARC non eARC), recoding the original sound track to AC3 5.1 and dynamically selecting Nova encapsulation (Mode 1) or System encapsulation (Mode 2) depending on route IEC capability.
+* **Universal (AC3 recoding)**: targets TV setups linked to an AV receiver through ARC that cannot sustain multi-channel PCM payload (i.e. ARC non eARC), recoding the original sound track to AC3 5.1 and dynamically selecting Nova encapsulation (Mode 1) or System encapsulation (Mode 2) depending on route IEC capability.
 
 You might have to try the various modes and figure out what suits you best depending on the multi-channel audio codec used in your video files.
 
@@ -32,7 +32,7 @@ Note that:
 * multichannel PCM or AAC is not supported via ARC (eARC is required) resulting in stereo output;
 * positive A/V delay (delaying video) is supported during passthrough to align video with receiver audio latency, whereas negative A/V delay (delaying audio) is not supported on compressed bitstreams.
 
-The audio capabilities visible to Nova are reported by the Android TV, TV box, or other Android playback device, not queried directly from the AV receiver or soundbar. In some configurations, Android can omit a format that the connected receiver actually supports. Nova may then avoid that format or use a compatible lower-quality fallback (for example, DTS-HD or DTS:X may be sent as legacy DTS). Enabling **Force Audio passthrough** (disabled by default) overrides the capabilities reported by Android and can restore the original format when the receiver genuinely supports it. This option cannot add support to the hardware: forcing a format that the receiver does not support can result in silence, noise, failed playback, or an incorrectly decoded stream. It should therefore only be enabled when the capabilities of the complete HDMI/ARC/eARC chain are known.
+The audio capabilities visible to Nova are reported by the Android TV, TV box, or other Android playback device, not queried directly from the AV receiver or soundbar. In some configurations, Android can omit a format that the connected receiver actually supports. Nova may then avoid that format or use a compatible lower-quality fallback (for example, DTS-HD or DTS:X may be sent as legacy DTS). Enabling **Preferences → Audio → Force audio passthrough** (disabled by default) overrides the capabilities reported by Android and can restore the original format when the receiver genuinely supports it. This option cannot add support to the hardware: forcing a format that the receiver does not support can result in silence, noise, failed playback, or an incorrectly decoded stream. It should therefore only be enabled when the capabilities of the complete HDMI/ARC/eARC chain are known.
 
 Note that playback speed is not supported when using audio passthrough.
 
@@ -40,9 +40,9 @@ Note that playback speed is not supported when using audio passthrough.
 
 Nova Video Player relies on the hardware acceleration capabilities of the product it runs on. For instance some products do not support HEVC(H.265) hardware decoding and revert to software decoding yielding to a choppy video playback.  
 
-In any case please make sure that you have not forced software decoding in the settings of Nova Video Player (Settings/Software decoding).
+In **Preferences → Video**, leave **Force software decoding** off. If advanced preferences are enabled, select **Choose decoder → Default** instead.
 
-On some devices (e.g. Chromecast with Google TV) trying to play dolby vision videos on a non dolby vision capable display/TV results in choppy video playback. If this happens try to "Disable dolby vision" in Nova settings (that forces to use non dolby vision codecs).
+On some devices (e.g. Chromecast with Google TV) trying to play dolby vision videos on a non dolby vision capable display/TV results in choppy video playback. If this happens, select **Preferences → Video → Dolby Vision mode → Disable dolby vision** to use a non-Dolby Vision codec.
 
 ## Which network shares are supported?
 
@@ -114,14 +114,14 @@ If you get an empty blue screen at application start, just reboot your device to
 
 ## Resume points are not working.
 
-Please check if you have enabled private mode which prevents resume points to be recorded.
+Private mode stops Nova from saving resume points. On TV, check the **Private mode** tile in the home screen’s **Preferences** row. On a phone or tablet, open the main menu and choose **Deactivate private mode** if it is active.
 
 ## Is this possible to synchronize video resume points between devices?
 
-On network shares with writeable access, after playing a video e.g. `video.mkv`, nova saves a `.video.mkv.archos.resume.xml` file containing the resume point.
+Enable **Preferences → Network shares → Resume points and position bookmarks on network**. When you play `video.mkv` on a writable share, Nova saves the resume point in `.video.mkv.archos.resume.xml` alongside it.
 This file is recognized between devices accessing the same network share.
 
-Another method is to use [Trakt](https://trakt.tv/) live scrobling feature. Do register to trakt via your PC using email address and then sign in in nova settings. 
+You can also sync through [Trakt](https://trakt.tv/). Open **Preferences → Trakt → Sign In**, then enable **Live scrobbler** and **Sync trakt resume position** on each device.
 Note that only the last 100 played entries are synced from trakt to reduce network overhead.
 
 ## Trakt complains about no Internet connection.
@@ -144,7 +144,7 @@ With AdGuard you need to add the following corresponding personalized filtering 
 
 ## What are the different play modes.
 
-Nova is able to play video files sequentially by choosing a play mode. This option is selectable when playing the video in one of the accessible menus. The various available play modes are:
+Nova is able to play video files sequentially by choosing a play mode. During playback, open the player menu and select **Play mode**. The various available play modes are:
 
 * Single (default one): play a single video and then stop;
 * Folder: play all the files sequentially in the folder of the file that initiated the playback and stop after the last one has been played;
@@ -158,19 +158,19 @@ When enabled (off by default, toggle **"Skip intro/outro"** in the Play mode men
 
 ## What are home screen categories and smart category decluttering?
 
-Home screen categories can be customized under **Settings → User interface**: **Hide watched videos** hides completed videos from home and category views; **Smart home rows decluttering** (Phone/Tablet & TV) turns the standard rows into decluttered smart rows, i.e. **New to watch** (replaces *Recently added*, showing only unwatched content grouped by show/movie) and **Keep watching** (replaces *Recently played*, grouping episodes by show and keeping only the most recently played one per show).
+Home screen categories can be customized under **Preferences → User Interface**: **Hide watched videos** hides completed videos from home and category views; **Smart recent categories** (Phone/Tablet & TV) turns the standard rows into decluttered smart rows, i.e. **New to watch** (replaces *Recently added*, showing only unwatched content grouped by show/movie) and **Keep watching** (replaces *Recently played*, grouping episodes by show and keeping only the most recently played one per show).
 
-On TV (Leanback), **Settings → Leanback user interface** additionally allows separating Anime into its own home row, and toggling visibility/sort order of each row (Recently added, Recently played, Movies, TV Shows, Anime).
+In **Preferences → TV User Interface**, enable **Separate animations from movies and TV shows** for a dedicated row. The same screen controls which rows appear and the sort order of the movie, TV show and animation rows.
 
 ## How does alphabetical sorting work and how are initial articles handled?
 
-Nova Video Player (v6.4.59+) supports ignoring leading grammatical articles (e.g., *"The"*, *"A"*, *"An"*, *"Le"*, *"La"*, *"Der"*, *"Die"*, *"El"*, etc.) across 20+ supported languages when sorting movies, TV shows, and collections alphabetically. This option is configurable under **Settings → User interface → Ignore initial articles when sorting** (disabled by default).
+Nova Video Player (v6.4.59+) supports ignoring leading grammatical articles (e.g., *"The"*, *"A"*, *"An"*, *"Le"*, *"La"*, *"Der"*, *"Die"*, *"El"*, etc.) across 20+ supported languages when sorting movies, TV shows, and collections alphabetically. This option is configurable under **Preferences → User Interface → Ignore initial articles when sorting** (disabled by default).
 
 * **How it works:** When content is scraped, Nova detects the title language and strips leading articles to build a normalized sort key (e.g., *"The Matrix"* sorts under **M** as *"Matrix, The"*).
 * **Migrating from older versions:** For libraries scraped prior to v6.4.59, Nova applies a fallback heuristic using your device's system language and English rules.
 * **Getting the most accurate sorting:** Newly scraped items benefit from richer TMDb metadata (original language, localized translations, and franchise prefix matching). For optimal sorting accuracy across an existing library, you can:
-  * Trigger **"Recreate sort titles"** in **Settings → Advanced** to recompute sort keys instantly without re-downloading artwork/metadata, or
-  * Trigger **"Rescrape all"** in **Settings** to update the full metadata with the latest TMDb language tags.
+  * Trigger **Preferences → Posters & info → Recreate sort titles** to recompute sort keys instantly without re-downloading artwork/metadata, or
+  * Trigger **Preferences → Posters & info → Rescrape all** to update the full metadata with the latest TMDb language tags.
 
 ## Dolby Vision and HDR.
 
@@ -186,7 +186,7 @@ It can happen that the bottom and top bars instead of being black are with a gre
 
 This is due to a wrong HDMI display mode selected that has a color space not compatible with the video color format.
 
-In order to overcome the issue, on some hardware (e.g. nvidia shield), you can disable the adaptive refresh rate on nova and force the display mode to be used going through Android setting in display/audio → advanced to match color space to content color format one.
+On devices such as NVIDIA SHIELD, select **Preferences → Video → Enable automatic refresh rate switch → Disabled** in Nova. Then use the device’s advanced display settings to choose a display mode that matches the content’s color space.
 
 Most often the washy colors happen using RGB8 and not with YUV420 (RGB/8/Rec.709 NOK, YUV420/8/Rec.709 OK, YUV422/12/Rec.2020/hdr OK, YUV422/10/Rec.2020/hdr OK).
 
@@ -196,11 +196,11 @@ Best is to use HDMI 2.1 compatible devices and be aware that you can deteriorate
 
 ## How can I avoid judder and get smooth playback on my TV?
 
-Motion looks smoother when each video frame stays on screen for the same number of refreshes. In Nova, open **Settings → Video → Enable automatic refresh rate switch** and choose one of three modes:
+Motion looks smoother when each video frame stays on screen for the same number of refreshes. In Nova, open **Preferences → Video → Enable automatic refresh rate switch** and choose one of three modes:
 
 * **Display mode selection** lets Nova choose a supported refresh rate that matches the video, such as 24 Hz for a 24 fps film. Playback stays at its original speed.
 * **Android 12+ frame rate matching** lets Android choose the display mode. Nova supplies the video’s frame rate and keeps the original playback speed.
-* **Switch to 50 Hz** — In Android TV settings, **set the video display mode to 50 Hz**. Enable **Settings → Audio → Playback speed** in Nova. Nova plays 23.976 or 24 fps films at 25 fps, increasing audio speed by about 4%. The speedup is usually barely noticeable, and video plays smoothly because each frame spans exactly two refreshes.
+* **Switch to 50 Hz** — In Android TV settings, **set the video display mode to 50 Hz**. In Nova, select a speed filter under **Preferences → Audio → Playback speed**. Nova plays 23.976 or 24 fps films at 25 fps, increasing audio speed by about 4%. The speedup is usually barely noticeable, and video plays smoothly because each frame spans exactly two refreshes.
 
 On **Fire TV Stick**, open **Settings → Display & Sounds → Display**. Set **Video Resolution** to **Auto (up to 4K Ultra HD)**, turn on **Match Original Frame Rate**, and set **Dynamic Range Settings** to **Adaptive** or **Disable HDR**. Adaptive can limit the Fire TV interface to 1080p.
 
@@ -222,36 +222,33 @@ Note that Nova prioritizes container-level sample aspect ratio metadata (such as
 A proportional zoom (50–200%, 1% steps) applies on top of the selected mode: pinch on phones/tablets, long press on the format button or **Format → Zoom** on TV, or the keys below. Examples for a 2.39 film inside a 16:9 frame: **Original + 134%** fills the screen by cropping the sides; **Force 4:3 + 134%** fills it by stretching vertically. The format icon shows a magnifier while zoomed, the first press on it resets the zoom, and any format change resets it too. The same dialog has **Width** and **Height** stretches (50–200%), applied after the zoom: they change the picture shape on purpose, e.g. **Original + Height 134%** removes the bars of a 2.39 film baked into a 16:9 frame without cropping its sides, at the cost of a taller picture. Pinching only changes the zoom. Zoom and stretch are remembered per video, on this device only. In the dialog, the D-pad or arrow keys move between rows and change the focused value by 1%; −/+ also step it and Backspace resets it.
 
 **Projector Mode:**
-Enabled via Nova Settings ("Enable projector mode"). This mode aligns widescreen videos to the top of the screen (concentrating black bars at the bottom) rather than centering them vertically. This is particularly useful for projector setups to align the image frame with screen borders.
+Turn on **Preferences → Video → Enable projector mode**. This mode aligns widescreen videos to the top of the screen (concentrating black bars at the bottom) rather than centering them vertically. This is particularly useful for projector setups to align the image frame with screen borders.
 
 ## How to use playback speed.
 
-First you need to enable it in nova settings ("Enable playback speed").
-Note that playback speed is not available when using audio passthrough.
+Open **Preferences → Audio → Playback speed** and select **System native (AudioTrack)**, **Balanced (FFmpeg atempo)** or **Voice & speech (Sonic)**. Playback speed is unavailable with audio passthrough.
 
-This feature enables various playback speeds from 0.05x to 2.00x. Two audio speed modes are available in settings:
-* AudioTrack mode: based on the Android framework implementation;
-* FFmpeg atempo mode: a more universal, platform-independent implementation.
+During playback, open **Audio tracks → Playback speed** on TV, or **Playback speed** in the phone or tablet player menu. The range is 0.50× to 2.00× in steps of 0.05×.
 
-Though accessible through menu/tile while playing, various shortcuts (cf dedicated section) are available. Control is also mapped to next/prev track available on some remotes (e.g. Ugoos UR02 BT remote).
+You can also use the keyboard shortcuts listed below or the next/previous track buttons on some remotes (e.g. Ugoos UR02 BT remote).
 
 It might not work when you are using an AV receiver (e.g. nvidia shield with samsung soundbar).
 It might cause choppy video playback on some hardware due to funky audiotrack implementation (e.g. Mediatek based Google streamer).
 
 ## Visibility of external USB drive on Nvidia Shield.
 
-In order to identify multimedia files, Nova relies on Android media scanning for local storage and USB storage. On latest version of the OS, Nvidia shield disables external storage Android indexing for performance enhancements. In order to get back external storage video files visibility, you need to enter Android settings/Device Preferences/Storage and enable Scan for media automatically option.
+Nova relies on Android media scanning for local and USB storage. On SHIELD, enable **Settings → Device Preferences → Storage → Scan for media automatically** so videos on the drive appear in Nova.
 
-Alternatively you can expose in the same setting the local USB drive via SMB  (Mount network storage option) and then use Nova SMB network shares indexing.
+To share the attached USB drive over SMB, enable **Transfer files over local network** on the same SHIELD storage screen, then add the share in Nova. [NVIDIA SHIELD user guide](https://www.nvidia.com/en-us/shield/support/shield-tv-pro/how-to-transfer-content-to-shield/)
 
 ## Nova shuts down my Wi-Fi.
 
 On some devices due to some manufacturer Wi-Fi driver instability (e.g. Fire 10 HD), Nova's UDP SMB discovery process may cause Wi-Fi to switch off. 
-In order to avoid this issue, select "Disable SMB UDP discovery" in Nova settings.
+In order to avoid this issue, enable **Preferences → Network shares → Disable SMB UDP discovery**.
 
 ## Opensubtitles login issues after v6.2.40.
 
-Note that you need to use your opensubtitles.com credentials (not your opensubtitle.org one) and input your username (not your email) to login to opensubtitles.com.
+In **Preferences → Subtitles → OpenSubtitles credentials**, enter your opensubtitles.com username (not your email address) and password.
 
 Opensubtitles has announced to all app developers that starting January 2024, XML-RPC will not be supported anymore and that REST-API needs to be used (cf. https://github.com/nova-video-player/aos-AVP/issues/852).
 
@@ -289,7 +286,7 @@ Note that this is a global Android practice and since nova is relying on Android
 
 ## Audio boost effect acts temporarily
 
-This can be avoided by selecting PCM instead of Automatic in Android All settings → Display & Sound → Advanced sound settings → Select formats.
+On devices with a **Select formats** menu, open the device’s **Settings → Display & Sound → Advanced sound settings → Select formats** and select PCM if available.
 This option removes the adaptive normalization of the sound that seems to be Android TV default behavior canceling nova's boost mode after a while.
 
 ## What are the touch zones and gestures in the video player?
@@ -318,7 +315,7 @@ Nova Video Player supports multiple touch gestures and zones for different contr
                 <strong>LEFT BOTTOM</strong><br>
                 <strong>🔽 DOUBLE TAP:</strong><br>
                 <strong>Speed Down (-0.05×)</strong><br>
-                <small>(requires speed setting enabled)</small>
+                <small>(enable Playback speed in Audio preferences)</small>
               </td>
             </tr>
           </table>
@@ -347,7 +344,7 @@ Nova Video Player supports multiple touch gestures and zones for different contr
                 <strong>RIGHT BOTTOM</strong><br>
                 <strong>🔼 DOUBLE TAP:</strong><br>
                 <strong>Speed Up (+0.05×)</strong><br>
-                <small>(requires speed setting enabled)</small>
+                <small>(enable Playback speed in Audio preferences)</small>
               </td>
             </tr>
           </table>
@@ -378,7 +375,7 @@ Nova Video Player supports multiple touch gestures and zones for different contr
 
 **Notes:**
 
-- Audio speed control requires the playback speed feature to be enabled in settings
+- To use the speed gestures, select a filter in **Preferences → Audio → Playback speed**.
 - When the player is locked, all gestures show unlock instructions instead
 - The central zone spans the middle third of the screen horizontally (full height)
 - Central zone behavior is based on playback state, not OSD visibility
@@ -417,7 +414,7 @@ Nova Video Player supports various keyboard shortcuts for different input device
 - **Menu/D-Pad Up**: Show/hide TV menu
 - **Escape/Back**: Close TV menu
 
-**Playback Speed** (requires speed setting enabled):
+**Playback Speed** (select a filter in **Preferences → Audio → Playback speed**):
 
 - **Channel Up/H/]**: Increase speed (+0.05×)
 - **Channel Down/G/[**: Decrease speed (-0.05×)
