@@ -194,10 +194,15 @@ One can check the compatible display modes of your device through `adb shell dum
 
 Best is to use HDMI 2.1 compatible devices and be aware that you can deteriorate the experience if you have a sound bar that would be only HDMI 1.4 capable between your Android TV box and your TV.
 
-## Adaptive refresh rate on fire tv stick.
+## How can I avoid judder and get smooth playback on my TV?
 
-In order to get adaptive refresh rate on Amazon fire tv stick you need to enable it in fireOS settings → display & sounds → Display, put video resolution to auto (up to 4k ultra hd); → match original frame rate ON; → dynamic range settings disable HDR or set it to adaptive. If you do not do this you will only have a restrictive set of refresh rates available.
-Note that choosing adaptive for dynamic range setting, your UI will be 1080p, and disabled will enable a 4k UI.
+Motion looks smoother when each video frame stays on screen for the same number of refreshes. In Nova, open **Settings → Video → Enable automatic refresh rate switch** and choose one of three modes:
+
+* **Display mode selection** lets Nova choose a supported refresh rate that matches the video, such as 24 Hz for a 24 fps film. Playback stays at its original speed.
+* **Android 12+ frame rate matching** lets Android choose the display mode. Nova supplies the video’s frame rate and keeps the original playback speed.
+* **Switch to 50 Hz** — In Android TV settings, **set the video display mode to 50 Hz**. Enable **Settings → Audio → Playback speed** in Nova. Nova plays 23.976 or 24 fps films at 25 fps, increasing audio speed by about 4%. The speedup is usually barely noticeable, and video plays smoothly because each frame spans exactly two refreshes.
+
+On **Fire TV Stick**, open **Settings → Display & Sounds → Display**. Set **Video Resolution** to **Auto (up to 4K Ultra HD)**, turn on **Match Original Frame Rate**, and set **Dynamic Range Settings** to **Adaptive** or **Disable HDR**. Adaptive can limit the Fire TV interface to 1080p.
 
 ## How to adjust video aspect ratio and enable projector mode?
 
