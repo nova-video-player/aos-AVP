@@ -8,6 +8,15 @@ Latest changes are tracked [here](https://github.com/nova-video-player/aos-AVP/b
 
 Please note that NOVA is free and consists in a small community effort done on personal time.
 
+## Which settings does Nova’s author recommend for better browsing and playback?
+
+Please consider enabling the first three options below in **Preferences**. As these features were added over several releases, we kept them off by default to preserve the experience longtime users knew. That also makes them easy to miss. My fourth recommendation, **Playback speed**, is already enabled.
+
+* **User Interface → Smart recent categories** gives each show one spot in **Keep watching**. Even after I watch several episodes in a row, I see just the last episode I played from that show, leaving room for my other shows.
+* **User Interface → Ignore initial articles when sorting** keeps titles starting with *The*, *A* or *An* from crowding the **T** and **A** sections. When I browse alphabetically, I find *The Matrix* under **M** and *A Quiet Place* under **Q**.
+* **Video → Enable projector mode** moves a widescreen picture to the top of the screen, leaving more room below for subtitles.
+* **Audio → Playback speed** defaults to **Balanced (FFmpeg atempo)**, which preserves audio pitch. I speed up scenes without dialogue and switch back to 1× when someone speaks. When binge-watching, I sometimes keep a slightly faster pace to fit more episodes into an evening.
+
 ## I have just downloaded Nova Video Player and it shows no video.
 
 On a fresh start, the discovery process for videos stored on local storage can take some time.  
