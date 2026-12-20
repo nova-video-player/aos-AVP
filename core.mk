@@ -6,7 +6,7 @@ JAVA_DEPS :=
 build_type :=
 prev_build_type = $(shell cat $(AVOS_DIR)/obj/build_type 2>/dev/null)
 
-phony_rules := all full extractdb install logs clearlogs screenshot layout dumplayout publish release share crowdindl clean
+phony_rules := all full extractdb install logs clearlogs screenshot layout dumplayout publish googleRelease amazonRelease release share crowdindl clean
 native_rules :=
 native_clean_rules :=
 
@@ -247,6 +247,16 @@ full:
 # Publish release bundle
 publish:
 	cd Video; ANDROID_SDK_ROOT=$(android_sdk) ./gradlew publishNoamazonReleaseBundle
+
+# Build Google Play release bundle without publishing it
+googleRelease:
+	cd Video; ANDROID_SDK_ROOT=$(android_sdk) ./gradlew bundleNoamazonRelease
+	@ls -t Video/build/outputs/bundle/noamazonRelease/*.aab | head -n 1
+
+# Build Amazon Appstore release bundle (with sponsor)
+amazonRelease:
+	cd Video; ANDROID_SDK_ROOT=$(android_sdk) ./gradlew -Psponsor bundleAmazonRelease
+	@ls -t Video/build/outputs/bundle/amazonRelease/*.aab | head -n 1
 
 # Build release artifacts
 release:
